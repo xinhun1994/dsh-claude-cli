@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude Code CLI",
+    "description": "Delegate coding tasks to the local Claude Code CLI and watch the live event stream in the conversation view."
+  }
+}

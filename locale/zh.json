@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude Code CLI 委派",
+    "description": "把编码任务委派给本机 Claude Code CLI，在会话页实时查看事件流与最终结果。"
+  }
+}

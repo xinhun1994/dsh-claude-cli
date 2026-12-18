@@ -1,0 +1,42 @@
+{
+  "name": "dsh-claude-cli",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude Code CLI 委派插件：在会话页用终端 transcript 面板实时查看本机 claude CLI 的任务会话（思考 / 工具调用 / 输出 / 最终结果），支持在面板上批准或拒绝子任务的权限请求，并把结果回传给主任务。",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "CONTRACT.md",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/text.test.mjs && node test/parse.test.mjs && node test/jobs.test.mjs && node test/routes.test.mjs && node test/index.test.mjs && node test/client.test.mjs && node test/version.test.mjs",
+    "test:unit": "node test/text.test.mjs && node test/parse.test.mjs && node test/jobs.test.mjs && node test/routes.test.mjs && node test/client.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

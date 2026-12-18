@@ -1,0 +1,66 @@
+# @AI-Begin Cc1aB 20261113 DSH
+# dsh-claude-cli bundle patch：挂载 Host 半（claude CLI 进程管理 + claude_cli 工具 +
+# /api/dsh-claude-cli 路由族），并加载 Client 半（./client）注册会话页的「Claude Code」事件流视图。
+#
+# 配置项（全部可选）：
+#   claudePath            claude 可执行文件路径；留空自动探测（配置 → CLAUDE_CLI_PATH → PATH 上的 claude）
+#   model                 默认模型（留空用 CLI 自身默认）
+#   effort                默认 effort（low/medium/high/xhigh/max；留空不传）
+# @AI-Begin Yq4Mt 20261116 Claude Code
+#   permissionMode        默认权限模式（acceptEdits / auto / bypassPermissions / manual / dontAsk / plan）；
+#                         默认 bypassPermissions：headless 没有审批面，保守模式会让工具调用被自动拒绝；
+#                         需要审慎时按次传 acceptEdits（并配合 allowedTools 白名单）
+# @AI-End Yq4Mt 20261116 Claude Code
+#   permissionPrompts     非交互模式的权限提示归属（none = 需要询问的一律自动拒绝；host = 交给宿主）
+# @AI-Begin Cp5Be 20261116 Claude Code
+#   permissionRelay       是否开启权限中继（false = 默认全放行；true = 需要审批时暂停并等主任务审批）
+# @AI-End Cp5Be 20261116 Claude Code
+#   allowedTools          默认放行工具名数组（传给 --allowedTools）
+#   disallowedTools       默认禁用的工具名数组（传给 --disallowedTools）
+#   appendSystemPrompt    追加到 CLI 系统提示的文本（留空不传）
+#   maxBudgetUsd          单次任务花费上限（美元；0 表示不限制）
+# @AI-Begin Fl8Hy 20261203 Claude Code
+#   timeoutMs             单次任务硬超时毫秒数；0（默认）= 不限制
+# @AI-End Fl8Hy 20261203 Claude Code
+#   warnTimeoutMs         「任务偏久」提醒阈值毫秒数（只影响面板提示，不终止任务）
+#   warnIntervalMs        提醒重复间隔毫秒数
+#   includePartialMessages 是否让 CLI 输出 token 级增量（--include-partial-messages）
+#   maxJobs               内存里最多保留多少个任务记录（超出丢最旧的已结束任务）
+#   eventLimit            单个任务最多保留多少个事件（环形缓冲）
+#   pollMs                面板轮询间隔毫秒数（由 /health 下发给面板）
+# @AI-Begin Xk13mM 20261217 Claude Code
+#   trustedAddresses      面板路由额外放行的来源地址 / IPv4 CIDR 数组（默认 []，只认本机回环）；
+#                         支持精确 IPv4/IPv6 与 IPv4 CIDR（如 '100.73.254.60'、'192.168.31.0/24'），
+#                         非法项在配置期丢弃，sec-fetch-site: cross-site 仍一律拒绝
+# @AI-End Xk13mM 20261217 Claude Code
+- insert:
+    - id: claude-cli
+      name: 'dsh-claude-cli'
+      config:
+        claudePath: ''
+        model: ''
+        effort: ''
+        # @AI-Begin Rn6Wd 20261116 Claude Code
+        permissionMode: 'bypassPermissions'
+        # @AI-End Rn6Wd 20261116 Claude Code
+        permissionPrompts: 'none'
+        # @AI-Begin Cp6Bf 20261116 Claude Code
+        permissionRelay: false
+        # @AI-End Cp6Bf 20261116 Claude Code
+        allowedTools: []
+        disallowedTools: []
+        appendSystemPrompt: ''
+        maxBudgetUsd: 0
+        # @AI-Begin Gm4Iz 20261203 Claude Code
+        timeoutMs: 0
+        # @AI-End Gm4Iz 20261203 Claude Code
+        warnTimeoutMs: 300000
+        warnIntervalMs: 120000
+        includePartialMessages: false
+        maxJobs: 30
+        eventLimit: 5000
+        pollMs: 900
+        # @AI-Begin Xk14nN 20261217 Claude Code
+        trustedAddresses: []
+        # @AI-End Xk14nN 20261217 Claude Code
+# @AI-End Cc1aB 20261113 DSH

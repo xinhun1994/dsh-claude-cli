@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dsh-claude-cli · 面板样式预览</title>
+<!-- @AI-Begin Pr7vW 20261113 DSH -->
+<style>
+/* 预览页外壳（非插件样式）：模拟宿主注入的 --dsw-alias-* 与 --dsh-font-family-* */
+:root{
+  --dsw-alias-bg-base:#fff;
+  --dsw-alias-bg-layer-1:#fff;
+  --dsw-alias-bg-layer-2:#fff;
+  --dsw-alias-bg-skeleton:rgba(0,0,0,.04);
+  --dsw-alias-interactive-bg-hover:rgba(38,49,72,.06);
+  --dsw-alias-border-l1:rgba(0,0,0,.04);
+  --dsw-alias-border-l2:rgba(0,0,0,.1);
+  --dsw-alias-label-primary:#0f1115;
+  --dsw-alias-label-secondary:#61666b;
+  --dsw-alias-brand-primary:#0f1115;
+  --dsw-alias-state-error-primary:#e5484d;
+  --dsh-font-family-text:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  --dsh-font-family-code:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --dsw-alias-bg-base:#15171a;
+  --dsw-alias-bg-layer-1:#232324;
+  --dsw-alias-bg-layer-2:#1d1f22;
+  --dsw-alias-bg-skeleton:rgba(255,255,255,.08);
+  --dsw-alias-interactive-bg-hover:rgba(255,255,255,.08);
+  --dsw-alias-border-l1:rgba(255,255,255,.06);
+  --dsw-alias-border-l2:rgba(255,255,255,.12);
+  --dsw-alias-label-primary:#f9fafb;
+  --dsw-alias-label-secondary:#cfd3d6;
+  --dsw-alias-brand-primary:#f9fafb;
+  --dsw-alias-state-error-primary:#ff6369;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 24px 48px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-family:var(--dsh-font-family-text);font-size:13px;line-height:1.6}
+.pv-bar{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.pv-title{margin:0;font-size:16px;font-weight:600;line-height:1.4}
+.pv-sub{margin:0 0 24px;color:var(--dsw-alias-label-secondary);font-size:12px}
+.pv-btn{height:32px;padding:0 12px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;cursor:pointer}
+.pv-screen{margin:0 0 32px}
+.pv-caption{margin:0 0 8px;color:var(--dsw-alias-label-secondary);font-size:12px}
+.pv-frame{overflow:hidden;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-base)}
+.pv-frame .cc-card>details>summary{list-style:none;display:flex}
+.pv-frame .cc-card>details>summary::-webkit-details-marker{display:none}
+.pv-frame .cc-card--surface>details>summary{background:transparent}
+.pv-frame .cc-card>details>.cc-cardBody{display:block}
+.pv-frame code{font-family:var(--dsh-font-family-code);font-size:12px;color:inherit}
+</style>
+<!-- @AI-End Pr7vW 20261113 DSH -->
+<!-- @AI-Begin Qs4nT 20261113 DSH -->
+<style id="dsh-claude-cli-style">
+
+.cc-root{--cc-bg:var(--dsw-alias-bg-base,#FFFFFF);--cc-card-bg:var(--dsw-alias-bg-layer-1,#FFFFFF);--cc-surface:var(--dsw-alias-bg-skeleton,#F7F7F5);--cc-hover:var(--dsw-alias-interactive-bg-hover,#F7F7F5);--cc-border:var(--dsw-alias-border-l2,#EAEAEA);--cc-text:var(--dsw-alias-label-primary,#111111);--cc-text-2:var(--dsw-alias-label-secondary,#6B6B6B);--cc-accent:var(--dsw-alias-brand-primary,#1A6EFF);--cc-danger:var(--dsw-alias-state-error-primary,#B42318);--cc-font:var(--dsh-font-family-text,var(--dsh-font-family-text-default,system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif));--cc-mono:var(--dsh-font-family-code,var(--dsh-font-family-code-default,ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace));color-scheme:light dark;display:flex;flex-direction:column;height:100%;min-height:0;background:var(--cc-bg);color:var(--cc-text);font-family:var(--cc-font);font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow:hidden}
+.cc-head{display:flex;align-items:center;justify-content:space-between;gap:24px;flex:0 0 56px;box-sizing:border-box;height:56px;padding:0 24px;border-bottom:1px solid var(--cc-border);background:var(--cc-bg)}
+.cc-headMain{display:flex;align-items:center;gap:12px;min-width:0}
+.cc-title{margin:0;font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-.01em;white-space:nowrap}
+.cc-pill{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:2px 8px;border:1px solid var(--cc-border);border-radius:8px;background:var(--cc-bg);color:var(--cc-text);font-size:12px;line-height:1.6;white-space:nowrap}
+.cc-dot{display:inline-block;flex:0 0 auto;width:6px;height:6px;border-radius:3px;background:var(--cc-text-2)}
+.cc-dot--on{background:var(--cc-text)}
+.cc-dot--err{background:var(--cc-danger)}
+.cc-headMeta{min-width:0;overflow:hidden;color:var(--cc-text-2);font-size:12px;line-height:1.6;white-space:nowrap;text-overflow:ellipsis}
+.cc-headMeta--err{color:var(--cc-danger)}
+.cc-headActions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.cc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;height:32px;padding:0 12px;border:1px solid var(--cc-border);border-radius:8px;background:var(--cc-bg);color:var(--cc-text);font-family:inherit;font-size:13px;font-weight:400;line-height:1;cursor:pointer;transition:opacity 180ms ease-out}
+.cc-btn:hover:not(:disabled){opacity:.72}
+.cc-btn:focus-visible{outline:1px solid var(--cc-text-2);outline-offset:2px}
+.cc-btn:disabled{opacity:.4;cursor:default}
+.cc-btn--accent{border-color:var(--cc-accent);color:var(--cc-accent)}
+.cc-btn svg{display:block}
+.cc-body{display:flex;flex:1 1 auto;min-height:0}
+.cc-jobs{display:flex;flex-direction:column;flex:0 0 280px;box-sizing:border-box;width:280px;min-width:0;border-right:1px solid var(--cc-border);background:var(--cc-bg)}
+.cc-jobsHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex:0 0 auto;padding:12px 16px 4px;color:var(--cc-text-2);font-size:12px;line-height:1.6}
+.cc-jobsTitle{color:var(--cc-text);font-size:12px;font-weight:600;line-height:1.6}
+.cc-jobsScope{flex:0 0 auto;margin:0;padding:0 16px 8px;color:var(--cc-text-2);font-size:12px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-jobsList{flex:1 1 auto;min-height:0;overflow:auto;margin:0;padding:0 8px 16px;list-style:none}
+.cc-job{display:block;box-sizing:border-box;width:100%;margin:0 0 4px;padding:8px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer;transition:opacity 180ms ease-out}
+.cc-job:hover{background:var(--cc-hover)}
+.cc-job:focus-visible{outline:1px solid var(--cc-text-2);outline-offset:2px}
+.cc-job--on{border-color:var(--cc-accent);background:var(--cc-surface)}
+.cc-jobTop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.cc-jobLabel{display:-webkit-box;min-width:0;overflow:hidden;color:var(--cc-text);font-size:13px;line-height:1.5;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.cc-job--on .cc-jobLabel{font-weight:600}
+.cc-jobStatus{flex:0 0 auto;color:var(--cc-text-2);font-size:12px;line-height:1.6;white-space:nowrap}
+.cc-jobStatus--bad{color:var(--cc-danger)}
+.cc-jobMeta{display:block;margin-top:2px;color:var(--cc-text-2);font-size:12px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-streamWrap{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0}
+.cc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:0 0 40px;box-sizing:border-box;height:40px;padding:0 24px;border-bottom:1px solid var(--cc-border);background:var(--cc-bg)}
+.cc-toolbarMain{display:flex;align-items:center;gap:8px;min-width:0}
+.cc-toolbarText{min-width:0;overflow:hidden;color:var(--cc-text-2);font-size:12px;line-height:1.6;white-space:nowrap;text-overflow:ellipsis}
+.cc-session{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
+.cc-code{min-width:0;overflow:hidden;color:var(--cc-text);font-family:var(--cc-mono);font-size:12px;line-height:1.6;white-space:nowrap;text-overflow:ellipsis}
+.cc-iconBtn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 auto;width:24px;height:24px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--cc-text-2);cursor:pointer}
+.cc-iconBtn:hover{background:var(--cc-hover);color:var(--cc-text)}
+.cc-iconBtn:focus-visible{outline:1px solid var(--cc-text-2);outline-offset:2px}
+.cc-toolbarMeta{flex:0 0 auto;color:var(--cc-text-2);font-size:12px;line-height:1.6;white-space:nowrap}
+.cc-banner{flex:0 0 auto;padding:8px 24px 0}
+.cc-notice{display:flex;align-items:center;gap:8px;margin:0;padding:8px 12px;border-left:1px solid var(--cc-border);color:var(--cc-text-2);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.cc-notice--error{color:var(--cc-danger)}
+.cc-error{margin:0;padding:8px 12px;border:1px solid var(--cc-border);border-radius:8px;background:var(--cc-surface);color:var(--cc-text);font-size:12px;line-height:1.6}
+.cc-errorText{margin:4px 0 0;color:var(--cc-text);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.cc-errorActions{margin:8px 0 0}
+.cc-stream{flex:1 1 auto;min-height:0;overflow:auto;padding:24px}
+.cc-streamInner{max-width:880px;margin:0 auto}
+.cc-ev{margin:0 0 12px}
+.cc-ev:last-child{margin-bottom:0}
+.cc-statusLine{display:flex;align-items:center;gap:8px;padding-left:8px;border-left:1px solid var(--cc-border);color:var(--cc-text-2);font-size:12px;line-height:1.6}
+.cc-statusDetail{min-width:0;color:var(--cc-text-2);overflow-wrap:anywhere}
+.cc-text{margin:0 0 16px;color:var(--cc-text);font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.cc-line{display:flex;align-items:flex-start;gap:8px;color:var(--cc-text-2);font-size:12px;line-height:1.6}
+.cc-lineTag{flex:0 0 auto;color:var(--cc-text-2);font-weight:600;white-space:nowrap}
+.cc-lineTag--warn{color:var(--cc-text)}
+.cc-lineTag--error{color:var(--cc-danger)}
+.cc-lineText{min-width:0;color:var(--cc-text);white-space:pre-wrap;overflow-wrap:anywhere}
+.cc-card{border:1px solid var(--cc-border);border-radius:8px;background:var(--cc-card-bg)}
+.cc-card--surface{border-color:var(--cc-border);background:var(--cc-surface)}
+.cc-card--fail{border-color:var(--cc-border)}
+.cc-cardHead{display:flex;align-items:baseline;gap:8px;box-sizing:border-box;width:100%;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+.cc-cardHead:hover{background:var(--cc-hover)}
+.cc-cardHead:focus-visible{outline:1px solid var(--cc-text-2);outline-offset:-2px}
+.cc-cardHead--static{cursor:default}
+.cc-cardHead--static:hover{background:transparent}
+.cc-cardTitle{flex:0 0 auto;color:var(--cc-text);font-size:13px;font-weight:600;line-height:1.6}
+.cc-cardTitle--mono{font-family:var(--cc-mono)}
+.cc-cardTitle--fail{color:var(--cc-danger)}
+.cc-cardMeta{min-width:0;overflow:hidden;color:var(--cc-text-2);font-size:12px;line-height:1.6;white-space:nowrap;text-overflow:ellipsis}
+.cc-cardMeta--grow{flex:1 1 auto}
+.cc-cardMeta--block{display:block;margin:8px 0 0;white-space:normal;overflow:visible}
+.cc-cardBody{padding:0 12px 12px}
+.cc-pre{margin:8px 0 0;padding:12px;border-radius:6px;background:var(--cc-surface);color:var(--cc-text);font-family:var(--cc-mono);font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+.cc-fieldLabel{margin:8px 0 0;color:var(--cc-text-2);font-size:12px;line-height:1.6}
+.cc-kvGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 24px;margin:8px 0 0}
+.cc-kv{min-width:0}
+.cc-kvKey{margin:0;color:var(--cc-text-2);font-size:12px;line-height:1.6}
+.cc-kvValue{margin:0;color:var(--cc-text);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.cc-tagFail{flex:0 0 auto;color:var(--cc-danger);font-size:12px;font-weight:600;line-height:1.6}
+.cc-nested{margin:12px 0 0}
+.cc-time{flex:0 0 auto;margin-left:auto;color:var(--cc-text-2);font-size:12px;line-height:1.6;white-space:nowrap}
+.cc-empty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:48px 0 0}
+.cc-emptyTitle{margin:0;color:var(--cc-text);font-size:14px;font-weight:600;line-height:1.6}
+.cc-emptyHint{margin:0;color:var(--cc-text-2);font-size:13px;line-height:1.6}
+.cc-errorState{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:560px;padding:48px 24px}
+.cc-errorStateTitle{margin:0;color:var(--cc-danger);font-size:14px;font-weight:600;line-height:1.6}
+.cc-errorStateText{margin:0;color:var(--cc-text);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.cc-toLatest{position:absolute;right:24px;bottom:16px;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;height:32px;padding:0 12px;border:1px solid var(--cc-accent);border-radius:8px;background:var(--cc-bg);color:var(--cc-accent);font-family:inherit;font-size:12px;line-height:1;cursor:pointer;transition:opacity 180ms ease-out}
+.cc-toLatest:hover{opacity:.72}
+.cc-toLatest:focus-visible{outline:1px solid var(--cc-text-2);outline-offset:2px}
+/* @AI-Begin Lr7vN 20261214 Claude Code */
+.cc-side{height:100%;min-height:0;overflow:hidden}
+.cc-sideView{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0}
+.cc-permbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 16px;border-top:1px solid var(--cc-border);background:var(--cc-bg)}
+.cc-permbarText{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.cc-permbarLabel{color:var(--cc-text);font-size:12px;line-height:1.6}
+.cc-permbarHint{color:var(--cc-text-2);font-size:12px;line-height:1.6}
+.cc-permbarHint--err{color:var(--cc-danger)}
+/* @AI-Begin Vm8qJ 20261214 Claude Code */
+.cc-cfgInput,.cc-cfgSelect,.cc-cfgTextarea{box-sizing:border-box;width:100%;padding:0 8px;border:1px solid var(--cc-border);border-radius:8px;background:var(--cc-bg);color:var(--cc-text);font-family:inherit;font-size:13px;line-height:1.6}
+.cc-cfgInput,.cc-cfgSelect{height:32px}
+.cc-permbar .cc-permbarSelect{flex:0 0 auto;width:auto;min-width:148px;height:28px;font-size:12px}
+/* @AI-End Vm8qJ 20261214 Claude Code */
+.cc-cfgSwitch:focus-visible{outline:1px solid var(--cc-text-2);outline-offset:2px}
+.cc-cfgSwitch{position:relative;flex:0 0 auto;box-sizing:border-box;width:36px;height:20px;padding:0;border:1px solid var(--cc-border);border-radius:8px;background:var(--cc-surface);cursor:pointer}
+.cc-cfgSwitch::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:6px;background:var(--cc-text-2);transition:transform 180ms ease-out,background 180ms ease-out}
+.cc-cfgSwitch--on{border-color:var(--cc-accent);background:var(--cc-bg)}
+.cc-cfgSwitch--on::after{transform:translateX(16px);background:var(--cc-accent)}
+.cc-cfgSwitch:disabled{opacity:.5;cursor:not-allowed}
+/* @AI-End Lr7vN 20261214 Claude Code */
+
+</style>
+<!-- @AI-End Qs4nT 20261113 DSH -->
+</head>
+<body>
+<!-- @AI-Begin Rt9yU 20261113 DSH -->
+<div class="pv-bar"><h1 class="pv-title">dsh-claude-cli 面板样式预览</h1><button type="button" class="pv-btn" id="pv-theme">切换浅色 / 深色</button></div>
+<p class="pv-sub">静态 mock：11 种事件、自动跟随按钮、空态与错误态；样式直接取自 client.js 的 CSS_TEXT。</p>
+<!-- @AI-End Rt9yU 20261113 DSH -->
+<!-- @AI-Begin Su3xM 20261113 DSH -->
+<section class="pv-screen"><p class="pv-caption">① 运行中：头部 / 左栏 280px 任务列表 / 事件流（11 种事件 + 回到最新）</p><div class="pv-frame" style="height:940px"><div class="cc-root"><header class="cc-head"><div class="cc-headMain"><h1 class="cc-title">Claude Code</h1><span class="cc-pill"><span class="cc-dot cc-dot--on" aria-hidden="true"></span>运行中 · 1 个任务</span><span class="cc-headMeta">claude 2.1.7</span></div><div class="cc-headActions"><button type="button" class="cc-btn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.46-3.54"/><path d="M13.2 2.8v2.8h-2.8"/></svg>重新探测</button><button type="button" class="cc-btn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5"/></svg>取消当前任务</button></div></header><div class="cc-body"><aside class="cc-jobs"><div class="cc-jobsHead"><span class="cc-jobsTitle">任务</span><span>3</span></div><p class="cc-jobsScope" title="本会话 4f2a9c1b0e-8a2d-4c11-9f03-2b7d51ab6e14">本会话任务 · 4f2a9c…b17e</p><ul class="cc-jobsList">
+<li><button type="button" class="cc-job cc-job--on" aria-pressed="true"><span class="cc-jobTop"><span class="cc-jobLabel">重构 runner 为八臂</span><span class="cc-jobStatus">运行中</span></span><span class="cc-jobMeta">12s · $0.04</span></button></li>
+<li><button type="button" class="cc-job" aria-pressed="false"><span class="cc-jobTop"><span class="cc-jobLabel">检查 locale 键一致性</span><span class="cc-jobStatus">已完成</span></span><span class="cc-jobMeta">48s · $0.11</span></button></li>
+<li><button type="button" class="cc-job" aria-pressed="false"><span class="cc-jobTop"><span class="cc-jobLabel">修复面板滚动边界</span><span class="cc-jobStatus cc-jobStatus--bad">失败</span></span><span class="cc-jobMeta">7s · $0.02</span></button></li>
+</ul></aside><section class="cc-streamWrap"><div class="cc-toolbar"><div class="cc-toolbarMain"><span class="cc-session"><span class="cc-toolbarText">会话 </span><span class="cc-code" title="4f9c1b0e-8a2d-4c11-9f03-2b7d51ab6e14">4f9c1b0e-8a2d-4c11-9f03-2b7d51ab6e14</span><button type="button" class="cc-iconBtn" title="复制会话 ID" aria-label="复制会话 ID"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.2" y="6.2" width="6.3" height="6.3" rx="1.5"/><path d="M9.8 6.2V3.5H3.5v6.3h2.7"/></svg></button></span></div><span class="cc-toolbarMeta">事件 24 条</span></div><div class="cc-stream"><div class="cc-streamInner"><div class="cc-ev cc-statusLine"><span class="cc-dot cc-dot--on" aria-hidden="true"></span><span>运行中</span><span class="cc-statusDetail">开始接收 Claude Code 输出</span><span class="cc-time">14:02:11</span></div>
+<div class="cc-card"><details><summary class="cc-cardHead"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;color:var(--cc-text-2)"><path d="M6 4.5 10 8 6 11.5"/></svg><span class="cc-cardTitle">初始化</span><span class="cc-cardMeta cc-cardMeta--grow">claude-sonnet-4-5 · acceptEdits</span><span class="cc-time">14:02:11</span></summary><div class="cc-cardBody"><div class="cc-kvGrid"><div class="cc-kv"><p class="cc-kvKey">工作目录</p><p class="cc-kvValue">D:\ai-product\dsh-plugins</p></div><div class="cc-kv"><p class="cc-kvKey">模型</p><p class="cc-kvValue">claude-sonnet-4-5</p></div><div class="cc-kv"><p class="cc-kvKey">权限模式</p><p class="cc-kvValue">acceptEdits</p></div><div class="cc-kv"><p class="cc-kvKey">工具</p><p class="cc-kvValue">17 个</p></div><div class="cc-kv"><p class="cc-kvKey">MCP 服务</p><p class="cc-kvValue">2 个 · 0 个异常</p></div></div></div></details></div>
+<div class="cc-ev"><div class="cc-card cc-card--surface"><details><summary class="cc-cardHead"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;color:var(--cc-text-2)"><path d="M6 4.5 10 8 6 11.5"/></svg><span class="cc-cardTitle">思考</span><span class="cc-cardMeta cc-cardMeta--grow">128 字</span><span class="cc-time">14:02:12</span></summary><div class="cc-cardBody"><pre class="cc-pre" style="background:var(--cc-card-bg)">先确认 runner 的臂数与现有测试的耦合点，再逐臂拆出纯函数。</pre></div></details></div></div>
+<p class="cc-text">我先看一下 runner 目前的结构，再决定拆分的边界。</p>
+<div class="cc-ev"><div class="cc-card"><details open><summary class="cc-cardHead"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;color:var(--cc-text-2);transform:rotate(90deg)"><path d="M6 4.5 10 8 6 11.5"/></svg><span class="cc-cardTitle cc-cardTitle--mono">Bash</span><span class="cc-cardMeta cc-cardMeta--grow">npm test -- --watch=false</span><span class="cc-tagFail">失败</span><span class="cc-time">14:02:13</span></summary><div class="cc-cardBody"><p class="cc-fieldLabel">输入</p><pre class="cc-pre">{
+  "command": "npm test -- --watch=false",
+  "description": "运行单元测试"
+}</pre><div class="cc-nested"><div class="cc-card"><details><summary class="cc-cardHead"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;color:var(--cc-text-2)"><path d="M6 4.5 10 8 6 11.5"/></svg><span class="cc-cardTitle cc-cardTitle--fail">失败 · 工具结果</span><span class="cc-cardMeta cc-cardMeta--grow">Bash · 214 字符</span><span class="cc-time">14:02:14</span></summary><div class="cc-cardBody"><pre class="cc-pre">✖ 3 tests failed
+  locale keys differ: missing shim.extra</pre></div></details></div></div></div></details></div></div>
+<div class="cc-ev"><div class="cc-card"><details><summary class="cc-cardHead"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;color:var(--cc-text-2)"><path d="M6 4.5 10 8 6 11.5"/></svg><span class="cc-cardTitle">工具结果</span><span class="cc-cardMeta cc-cardMeta--grow">Read · 640 字符</span><span class="cc-time">14:02:15</span></summary><div class="cc-cardBody"><pre class="cc-pre">export function runArm(state) { … }</pre></div></details></div></div>
+<div class="cc-ev cc-line"><span class="cc-lineTag cc-lineTag--error">权限被拒：Bash</span><span class="cc-lineText">命令包含写入工作区之外路径，已按策略拒绝</span><span class="cc-time">14:02:16</span></div>
+<div class="cc-ev cc-line"><span class="cc-lineTag cc-lineTag--warn">警告</span><span class="cc-lineText">claude 版本较低，事件中不含 usage 元信息</span><span class="cc-time">14:02:17</span></div>
+<div class="cc-ev cc-line"><span class="cc-lineTag">stderr</span><span class="cc-lineText">Warning: --include-partial-messages 已启用</span><span class="cc-time">14:02:18</span></div>
+<div class="cc-ev"><div class="cc-card"><div class="cc-cardHead cc-cardHead--static"><span class="cc-cardTitle">结果</span><span class="cc-cardMeta">success</span><span class="cc-time">14:02:20</span></div><div class="cc-cardBody"><p class="cc-text">runner 已拆成 8 个臂，全部测试通过。</p><p class="cc-cardMeta cc-cardMeta--block">轮次 7 · 花费 $0.04 · 耗时 12s</p></div></div></div>
+<div class="cc-ev"><div class="cc-card cc-card--fail"><div class="cc-cardHead cc-cardHead--static"><span class="cc-cardTitle cc-cardTitle--fail">错误</span><span class="cc-time">14:02:21</span></div><div class="cc-cardBody"><p class="cc-text">子进程在 12s 后仍未退出，已按超时终止。</p></div></div></div></div></div><button type="button" class="cc-toLatest"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9"/><path d="M4.5 9 8 12.5 11.5 9"/></svg>回到最新</button></section></div></div></div></section>
+<section class="pv-screen"><p class="pv-caption">② 空态：本会话还没有 Claude Code 任务</p><div class="pv-frame" style="height:300px"><div class="cc-root"><header class="cc-head"><div class="cc-headMain"><h1 class="cc-title">Claude Code</h1><span class="cc-pill"><span class="cc-dot" aria-hidden="true"></span>就绪</span><span class="cc-headMeta">claude 2.1.7</span></div><div class="cc-headActions"><button type="button" class="cc-btn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.46-3.54"/><path d="M13.2 2.8v2.8h-2.8"/></svg>重新探测</button><button type="button" class="cc-btn" disabled><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5"/></svg>取消当前任务</button></div></header><div class="cc-body"><aside class="cc-jobs"><div class="cc-jobsHead"><span class="cc-jobsTitle">任务</span><span>0</span></div><p class="cc-jobsScope">未绑定会话</p><p class="cc-emptyHint" style="padding:0 16px">还没有任务</p></aside><section class="cc-streamWrap"><div class="cc-toolbar"><div class="cc-toolbarMain"></div><span class="cc-toolbarMeta"></span></div><div class="cc-stream"><div class="cc-streamInner"><div class="cc-empty"><p class="cc-emptyTitle">还没有 Claude Code 任务</p><p class="cc-emptyHint">在对话里让 DSH 调用 <code>claude_cli</code> 即可，这里会实时显示它的思考、工具调用与输出</p></div></div></div></section></div></div></div></section>
+<section class="pv-screen"><p class="pv-caption">③ 错误态：无法连接到插件后端</p><div class="pv-frame" style="height:280px"><div class="cc-root"><header class="cc-head"><div class="cc-headMain"><h1 class="cc-title">Claude Code</h1><span class="cc-pill"><span class="cc-dot cc-dot--err" aria-hidden="true"></span>未检测到 claude</span><span class="cc-headMeta cc-headMeta--err">未找到可执行的 claude，请检查安装与 PATH</span></div><div class="cc-headActions"><button type="button" class="cc-btn"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.46-3.54"/><path d="M13.2 2.8v2.8h-2.8"/></svg>重新探测</button><button type="button" class="cc-btn" disabled><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5"/></svg>取消当前任务</button></div></header><div class="cc-errorState"><p class="cc-errorStateTitle">无法连接到插件后端</p><p class="cc-errorStateText">fetch /api/dsh-claude-cli/state 失败：Failed to fetch</p><button type="button" class="cc-btn cc-btn--accent">重试</button></div></div></div></section>
+<!-- @AI-End Su3xM 20261113 DSH -->
+<!-- @AI-Begin Ej2xK 20261214 Claude Code -->
+<section class="pv-screen"><!-- @AI-Begin H6vN2 20261216 Claude Code --><p class="pv-caption">⑦ 右侧栏底部：权限模式（默认 bypassPermissions / 选中 plan）</p><!-- @AI-End H6vN2 20261216 Claude Code -->
+<div class="pv-frame" style="height:120px"><div class="cc-root cc-side">
+<div class="cc-sideView"></div>
+<div class="cc-permbar"><div class="cc-permbarText"><span class="cc-permbarLabel">权限模式</span><!-- @AI-Begin J8wQ5 20261216 Claude Code --><span class="cc-permbarHint" role="status" aria-live="polite">bypassPermissions：全部放行，不产生审批。 仅本会话之后新启动的任务生效。</span><!-- @AI-End J8wQ5 20261216 Claude Code --></div><select class="cc-cfgSelect cc-permbarSelect" aria-label="权限模式"><option value="acceptEdits" title="acceptEdits">acceptEdits 自动接受编辑</option><!-- @AI-Begin C5nJ9 20261216 Claude Code --><option value="auto" title="auto">auto 自动</option><option value="bypassPermissions" title="bypassPermissions" selected>bypassPermissions 全部放行</option><!-- @AI-End C5nJ9 20261216 Claude Code --><option value="manual" title="manual">manual 全部询问</option><option value="dontAsk" title="dontAsk">dontAsk 不再询问</option><option value="plan" title="plan">plan 只做计划</option></select></div>
+</div></div>
+<div class="pv-frame" style="height:120px"><div class="cc-root cc-side">
+<div class="cc-sideView"></div>
+<div class="cc-permbar"><div class="cc-permbarText"><span class="cc-permbarLabel">权限模式</span><span class="cc-permbarHint" role="status" aria-live="polite">plan：只做计划与只读操作，不写文件。 仅本会话之后新启动的任务生效。</span></div><select class="cc-cfgSelect cc-permbarSelect" aria-label="权限模式"><option value="acceptEdits" title="acceptEdits">acceptEdits 自动接受编辑</option><option value="auto" title="auto">auto 自动</option><option value="bypassPermissions" title="bypassPermissions">bypassPermissions 全部放行</option><option value="manual" title="manual">manual 全部询问</option><option value="dontAsk" title="dontAsk">dontAsk 不再询问</option><option value="plan" title="plan" selected>plan 只做计划</option></select></div>
+</div></div>
+</section>
+<!-- @AI-End Ej2xK 20261214 Claude Code -->
+<script>
+document.getElementById('pv-theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? '' : 'dark';
+});
+</script>
+</body>
+</html>
