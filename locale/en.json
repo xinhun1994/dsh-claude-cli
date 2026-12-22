@@ -2,5 +2,25 @@
   "meta": {
     "title": "Claude Code CLI",
     "description": "Delegate coding tasks to the local Claude Code CLI and watch the live event stream in the conversation view."
-  }
+  },
+  "version.title": "Plugin version",
+  "version.local": "Local version",
+  "version.latest": "Latest version",
+  "version.upToDate": "Up to date",
+  "version.hasUpdate": "Update available",
+  "version.noRelease": "No release yet",
+  "version.upgrade": "Upgrade",
+  "version.upgrading": "Upgrading…",
+  "version.done": "Upgrade complete",
+  "version.failed": "Upgrade failed",
+  "version.checkFailed": "Check failed",
+  "version.centerMissing": "Version center is not enabled",
+  "version.confirm": "Upgrade dsh-claude-cli to the latest version?",
+  "version.body": "Current {current}, latest {latest}. The update takes effect in new sessions.",
+  "version.copy": "Copy update command",
+  "version.copied": "Copied",
+  "version.later": "Later",
+  "version.ignore": "Do not remind me for this version",
+  "version.unknown": "unknown",
+  "version.badge": "v{latest} available"
 }

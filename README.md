@@ -89,6 +89,17 @@ DSH「设置 → Claude Code」（`settings.section`，order 20）可以图形�
 - 宿主未提供 `configEditor` 时保存按钮禁用，页面提示手工编辑 `cordis.patch.yml`。
 <!-- @AI-End Mx2Bc 20261203 Claude Code -->
 
+### 插件版本与升级
+
+设置页最底部显示本插件（`dsh-claude-cli`）的版本区：本地版本、GitHub Release 最新版本与更新状态；
+有新版本时可一键升级（`window.confirm` 二次确认后调用升级接口）。检测与升级由 `dsh-plugin-groups`
+提供的版本中心同源路由统一完成，本插件不重复实现下载与校验：
+
+- `GET /api/dsh-plugin-groups/versions/list`
+- `POST /api/dsh-plugin-groups/versions/upgrade`（body `{ "name": "dsh-claude-cli" }`）
+
+未安装 `dsh-plugin-groups` 或路由不可用时，版本区降级显示「版本中心未启用」，不影响设置页其它功能。
+
 ## 四、工具用法
 
 ```jsonc

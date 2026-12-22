@@ -2,5 +2,25 @@
   "meta": {
     "title": "Claude Code CLI 委派",
     "description": "把编码任务委派给本机 Claude Code CLI，在会话页实时查看事件流与最终结果。"
-  }
+  },
+  "version.title": "插件版本",
+  "version.local": "本地版本",
+  "version.latest": "最新版本",
+  "version.upToDate": "已是最新",
+  "version.hasUpdate": "有新版本",
+  "version.noRelease": "暂无发布版本",
+  "version.upgrade": "升级",
+  "version.upgrading": "升级中…",
+  "version.done": "升级完成",
+  "version.failed": "升级失败",
+  "version.checkFailed": "检查失败",
+  "version.centerMissing": "版本中心未启用",
+  "version.confirm": "确认升级 dsh-claude-cli 到最新版本？",
+  "version.body": "当前 {current}，最新 {latest}。升级后新会话生效。",
+  "version.copy": "复制升级命令",
+  "version.copied": "已复制",
+  "version.later": "稍后",
+  "version.ignore": "不再提示此版本",
+  "version.unknown": "未知",
+  "version.badge": "有新版 {latest}"
 }
